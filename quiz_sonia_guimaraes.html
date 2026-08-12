@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Quiz — Sônia Guimarães e a Física</title>
+<style>
+*{box-sizing:border-box}
+body{
+  margin:0; font-family:Arial,Helvetica,sans-serif;
+  background:linear-gradient(135deg,#12002b,#3b0878 45%,#087ea4);
+  min-height:100vh; color:#fff; padding:25px 15px;
+}
+.container{max-width:850px;margin:auto}
+.header{
+  text-align:center; padding:28px 20px; border-radius:24px;
+  background:rgba(255,255,255,.12); backdrop-filter:blur(8px);
+  border:1px solid rgba(255,255,255,.25); box-shadow:0 12px 35px #0005;
+}
+.header .icons{font-size:35px;letter-spacing:12px}
+h1{margin:12px 0 8px;font-size:clamp(28px,5vw,45px)}
+.subtitle{font-size:17px;opacity:.9}
+.card{
+  margin:20px 0; padding:23px; border-radius:20px;
+  background:#fff; color:#202020; box-shadow:0 10px 25px #0004;
+  border-left:8px solid #ffb300;
+}
+.card h2{font-size:19px;margin:0 0 15px;color:#32106d}
+.option{
+  display:block; margin:10px 0; padding:13px 15px; border-radius:12px;
+  background:#f1edff; cursor:pointer; border:2px solid transparent;
+  transition:.2s; font-size:16px;
+}
+.option:hover{background:#e3d9ff;border-color:#7b2cff}
+.option input{margin-right:10px;transform:scale(1.2)}
+button{
+  width:100%; border:0; padding:16px; border-radius:15px;
+  background:linear-gradient(90deg,#ff8a00,#ff2d75);
+  color:#fff;font-size:19px;font-weight:bold;cursor:pointer;
+  box-shadow:0 8px 20px #0004;
+}
+button:hover{transform:translateY(-1px)}
+#result{
+  display:none; margin-top:20px; padding:25px; text-align:center;
+  border-radius:20px; background:#fff;color:#24103f;
+}
+.score{font-size:34px;font-weight:bold;color:#6b21c8}
+.tip{font-size:16px;line-height:1.5}
+.footer{text-align:center;margin:20px 0;opacity:.85;font-size:13px}
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="header">
+    <div class="icons">⚛️ 🔬 🚀 ⚡ 🧪</div>
+    <h1>Quiz: Sônia Guimarães</h1>
+    <div class="subtitle">5 perguntas sobre a trajetória de uma pioneira da Física brasileira</div>
+  </div>
+
+  <form id="quiz">
+    <div class="card">
+      <h2>1. Qual foi um dos grandes pioneirismos de Sônia Guimarães?</h2>
+      <label class="option"><input type="radio" name="q1" value="A"> A) Foi a primeira mulher negra brasileira doutora em Física.</label>
+      <label class="option"><input type="radio" name="q1" value="B"> B) Foi a primeira astronauta brasileira.</label>
+      <label class="option"><input type="radio" name="q1" value="C"> C) Foi a primeira engenheira civil do Brasil.</label>
+      <label class="option"><input type="radio" name="q1" value="D"> D) Foi a primeira mulher a estudar Medicina no Brasil.</label>
+    </div>
+
+    <div class="card">
+      <h2>2. Em qual instituição Sônia Guimarães tornou-se professora em 1993?</h2>
+      <label class="option"><input type="radio" name="q2" value="A"> A) Universidade de São Paulo (USP)</label>
+      <label class="option"><input type="radio" name="q2" value="B"> B) Instituto Tecnológico de Aeronáutica (ITA)</label>
+      <label class="option"><input type="radio" name="q2" value="C"> C) Universidade Federal do Rio de Janeiro (UFRJ)</label>
+      <label class="option"><input type="radio" name="q2" value="D"> D) Universidade Federal de Minas Gerais (UFMG)</label>
+    </div>
+
+    <div class="card">
+      <h2>3. Em que área da Física Sônia Guimarães é especializada?</h2>
+      <label class="option"><input type="radio" name="q3" value="A"> A) Astrofísica de estrelas</label>
+      <label class="option"><input type="radio" name="q3" value="B"> B) Física nuclear de reatores</label>
+      <label class="option"><input type="radio" name="q3" value="C"> C) Semicondutores e materiais eletrônicos</label>
+      <label class="option"><input type="radio" name="q3" value="D"> D) Oceanografia</label>
+    </div>
+
+    <div class="card">
+      <h2>4. Onde Sônia realizou seu doutorado em materiais eletrônicos?</h2>
+      <label class="option"><input type="radio" name="q4" value="A"> A) Universidade de Manchester, na Inglaterra</label>
+      <label class="option"><input type="radio" name="q4" value="B"> B) Universidade de Harvard, nos EUA</label>
+      <label class="option"><input type="radio" name="q4" value="C"> C) Universidade de Coimbra, em Portugal</label>
+      <label class="option"><input type="radio" name="q4" value="D"> D) Universidade de Tóquio, no Japão</label>
+    </div>
+
+    <div class="card">
+      <h2>5. Além da pesquisa científica, qual causa Sônia Guimarães incentiva fortemente?</h2>
+      <label class="option"><input type="radio" name="q5" value="A"> A) A redução do ensino de Ciências</label>
+      <label class="option"><input type="radio" name="q5" value="B"> B) A inclusão de meninas e pessoas negras na Ciência</label>
+      <label class="option"><input type="radio" name="q5" value="C"> C) A substituição da Física pela Engenharia</label>
+      <label class="option"><input type="radio" name="q5" value="D"> D) A retirada da Física das escolas</label>
+    </div>
+
+    <button type="button" onclick="corrigir()">⚡ FINALIZAR QUIZ ⚡</button>
+  </form>
+
+  <div id="result">
+    <div class="score" id="score"></div>
+    <p id="message" class="tip"></p>
+    <button type="button" onclick="location.reload()">🔄 Tentar novamente</button>
+  </div>
+
+  <div class="footer">Quiz educativo inspirado na trajetória científica de Sônia Guimarães.</div>
+</div>
+
+<script>
+function corrigir(){
+  const respostas={q1:"A",q2:"B",q3:"C",q4:"A",q5:"B"};
+  let pontos=0;
+  for(const q in respostas){
+    const marcada=document.querySelector('input[name="'+q+'"]:checked');
+    if(marcada && marcada.value===respostas[q]) pontos++;
+  }
+  const result=document.getElementById("result");
+  document.getElementById("score").textContent=`Você acertou ${pontos} de 5!`;
+  let msg="";
+  if(pontos===5) msg="🏆 Excelente! Você conhece muito bem a trajetória de Sônia Guimarães!";
+  else if(pontos>=3) msg="👏 Muito bem! Você já conhece bastante sobre essa importante cientista.";
+  else msg="📚 Continue estudando! A história de Sônia Guimarães mostra como ciência, conhecimento e perseverança podem abrir caminhos.";
+  document.getElementById("message").textContent=msg;
+  result.style.display="block";
+  result.scrollIntoView({behavior:"smooth"});
+}
+</script>
+</body>
+</html>
